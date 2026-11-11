@@ -46,6 +46,8 @@ A cross flow filtration configuration was selected instead of a direct flow desi
 
 ### Electronics
 
+### CAD design. 
+
 ### Code
 
 ## Instalation
