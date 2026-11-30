@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 -60 1100 820" width="2200" height="1640" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .bx{fill:#ffffff;stroke:#7d9299;stroke-width:1.5}
+  .bx-main{fill:#e0f1f2;stroke:#0b7a86;stroke-width:2}
+  .t{fill:#142228;font:600 14px "Segoe UI",Arial,sans-serif}
+  .s{fill:#55686f;font:400 12px "Segoe UI",Arial,sans-serif}
+  .p{fill:#142228;font:500 12px Consolas,"Courier New",monospace}
+  .note{fill:#55686f;font:400 12.5px "Segoe UI",Arial,sans-serif}
+  .w{fill:none;stroke-width:2.4;stroke-linejoin:round}
+  .pw{stroke:#c2412d}.sg{stroke:#0b7a86}.i2{stroke:#7a4fc4}.se{stroke:#a26f00}
+  .dot-pw{fill:#c2412d}.dot-i2{fill:#7a4fc4}
+  .wl{font:500 11.5px Consolas,"Courier New",monospace}
+  .h{fill:#142228;font:700 20px "Segoe UI",Arial,sans-serif}
+  .lg{fill:#55686f;font:400 13px "Segoe UI",Arial,sans-serif}
+</style>
+<rect x="0" y="-60" width="1100" height="820" fill="#ffffff"/>
+<text class="h" x="20" y="-25">Microplastic Cleaning Boat: wiring diagram (draft)</text>
+<g transform="translate(20,725)">
+  <line x1="0" y1="0" x2="26" y2="0" stroke="#c2412d" stroke-width="3"/><text class="lg" x="34" y="4">Power</text>
+  <line x1="110" y1="0" x2="136" y2="0" stroke="#0b7a86" stroke-width="3"/><text class="lg" x="144" y="4">Digital and analog signals</text>
+  <line x1="330" y1="0" x2="356" y2="0" stroke="#7a4fc4" stroke-width="3"/><text class="lg" x="364" y="4">I2C bus (shared)</text>
+  <line x1="490" y1="0" x2="516" y2="0" stroke="#a26f00" stroke-width="3"/><text class="lg" x="524" y="4">Serial (UART)</text>
+</g>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#c2412d"/>
+          </marker>
+        </defs>
+
+        <!-- Power chain -->
+        <g>
+          <rect class="bx" x="20"  y="30" width="150" height="80" rx="6"/>
+          <text class="t" x="95"  y="64" text-anchor="middle">Solar panel</text>
+          <text class="s" x="95"  y="84" text-anchor="middle">12 V, 5–8 W</text>
+          <rect class="bx" x="195" y="30" width="150" height="80" rx="6"/>
+          <text class="t" x="270" y="64" text-anchor="middle">Solar charger</text>
+          <text class="s" x="270" y="84" text-anchor="middle">CN3722 MPPT, 2S</text>
+          <rect class="bx" x="370" y="30" width="150" height="80" rx="6"/>
+          <text class="t" x="445" y="58" text-anchor="middle">Battery + BMS</text>
+          <text class="s" x="445" y="77" text-anchor="middle">2S2P 18650</text>
+          <text class="s" x="445" y="94" text-anchor="middle">6.4–8.4 V</text>
+          <rect class="bx" x="545" y="30" width="150" height="80" rx="6"/>
+          <text class="t" x="620" y="64" text-anchor="middle">Fuse + switch</text>
+          <text class="s" x="620" y="84" text-anchor="middle">5 A fuse, main switch</text>
+          <rect class="bx" x="720" y="30" width="150" height="80" rx="6"/>
+          <text class="t" x="795" y="64" text-anchor="middle">INA219</text>
+          <text class="s" x="795" y="84" text-anchor="middle">battery monitor</text>
+          <rect class="bx" x="895" y="30" width="150" height="80" rx="6"/>
+          <text class="t" x="970" y="64" text-anchor="middle">Buck converter</text>
+          <text class="s" x="970" y="84" text-anchor="middle">to 5 V, 2 A or more</text>
+
+          <path class="w pw" d="M170,70 H193" marker-end="url(#arr)"/>
+          <path class="w pw" d="M345,70 H368" marker-end="url(#arr)"/>
+          <path class="w pw" d="M520,70 H543" marker-end="url(#arr)"/>
+          <path class="w pw" d="M695,70 H718" marker-end="url(#arr)"/>
+          <path class="w pw" d="M870,70 H893" marker-end="url(#arr)"/>
+
+          <!-- Battery voltage to motor driver -->
+          <circle class="dot-pw" cx="882" cy="70" r="4"/>
+          <path class="w pw" d="M882,70 V14 H1085 V230 H990 V248" marker-end="url(#arr)"/>
+          <text class="wl" x="1080" y="222" text-anchor="end" fill="#c2412d">VM 6.4–8.4 V</text>
+
+          <!-- 5 V to Arduino -->
+          <path class="w pw" d="M930,110 V222 H660 V228" marker-end="url(#arr)"/>
+          <text class="wl" x="915" y="214" text-anchor="end" fill="#c2412d">5 V</text>
+        </g>
+
+        <!-- INA219 I2C to the bus -->
+        <path class="w i2" d="M755,110 V190 H325 V295"/>
+        <path class="w i2" d="M785,110 V205 H345 V329"/>
+        <circle class="dot-i2" cx="325" cy="295" r="4"/>
+        <circle class="dot-i2" cx="345" cy="329" r="4"/>
+
+        <!-- Left devices -->
+        <rect class="bx" x="80" y="270" width="200" height="80" rx="6"/>
+        <text class="t" x="96" y="300">Compass</text>
+        <text class="s" x="96" y="320">QMC5883L</text>
+        <text class="s" x="96" y="337">SDA / SCL</text>
+        <path class="w i2" d="M280,295 H400"/>
+        <path class="w i2" d="M280,329 H400"/>
+
+        <rect class="bx" x="80" y="375" width="200" height="78" rx="6"/>
+        <text class="t" x="96" y="405">Ultrasonic sensor</text>
+        <text class="s" x="96" y="425">JSN-SR04T</text>
+        <text class="s" x="96" y="442">TRIG / ECHO</text>
+        <path class="w sg" d="M280,397 H400"/>
+        <path class="w sg" d="M280,431 H400"/>
+
+        <rect class="bx" x="80" y="476" width="200" height="46" rx="6"/>
+        <text class="t" x="96" y="504">Leak probe</text>
+        <path class="w sg" d="M280,499 H400"/>
+
+        <text class="note" x="80" y="580">All GND pins connect together.</text>
+        <text class="note" x="80" y="600">Every module's VCC goes to the 5 V</text>
+        <text class="note" x="80" y="618">rail. Only the motor driver's VM</text>
+        <text class="note" x="80" y="636">gets battery voltage.</text>
+
+        <!-- Arduino -->
+        <rect class="bx-main" x="400" y="230" width="280" height="340" rx="8"/>
+        <text class="t" x="520" y="256" text-anchor="middle" style="font-size:16px;font-weight:600">Arduino Uno R3</text>
+        <text class="p" x="660" y="250" text-anchor="middle">5V</text>
+        <text class="p" x="410" y="299">A4 SDA</text>
+        <text class="p" x="410" y="333">A5 SCL</text>
+        <text class="p" x="410" y="401">A0</text>
+        <text class="p" x="410" y="435">A1</text>
+        <text class="p" x="410" y="503">A2</text>
+        <text class="p" x="670" y="299" text-anchor="end">D5 ~</text>
+        <text class="p" x="670" y="333" text-anchor="end">D7</text>
+        <text class="p" x="670" y="367" text-anchor="end">D4</text>
+        <text class="p" x="670" y="401" text-anchor="end">D6 ~</text>
+        <text class="p" x="670" y="435" text-anchor="end">D11</text>
+        <text class="p" x="670" y="469" text-anchor="end">D12</text>
+        <text class="p" x="670" y="503" text-anchor="end">D13</text>
+        <text class="p" x="450" y="560" text-anchor="middle">D0</text>
+        <text class="p" x="490" y="560" text-anchor="middle">D1</text>
+        <text class="p" x="590" y="560" text-anchor="middle">D8</text>
+        <text class="p" x="630" y="560" text-anchor="middle">D9</text>
+
+        <!-- Arduino to motor driver -->
+        <path class="w sg" d="M680,295 H800"/>
+        <path class="w sg" d="M680,329 H800"/>
+        <path class="w sg" d="M680,363 H800"/>
+        <path class="w sg" d="M680,397 H800"/>
+        <path class="w sg" d="M680,431 H800"/>
+        <path class="w sg" d="M680,465 H800"/>
+        <path class="w sg" d="M680,499 H800"/>
+
+        <!-- Motor driver -->
+        <rect class="bx" x="800" y="250" width="240" height="290" rx="6"/>
+        <text class="t" x="905" y="272" text-anchor="middle">TB6612FNG driver</text>
+        <text class="p" x="1012" y="272" text-anchor="middle">VM</text>
+        <text class="p" x="810" y="299">PWMA</text>
+        <text class="p" x="810" y="333">AIN1</text>
+        <text class="p" x="810" y="367">AIN2</text>
+        <text class="p" x="810" y="401">PWMB</text>
+        <text class="p" x="810" y="435">BIN1</text>
+        <text class="p" x="810" y="469">BIN2</text>
+        <text class="p" x="810" y="503">STBY</text>
+        <text class="p" x="855" y="530" text-anchor="middle">A01/A02</text>
+        <text class="p" x="985" y="530" text-anchor="middle">B01/B02</text>
+
+        <path class="w pw" d="M855,540 V588"/>
+        <path class="w pw" d="M985,540 V588"/>
+        <rect class="bx" x="800" y="590" width="110" height="56" rx="6"/>
+        <text class="t" x="855" y="623" text-anchor="middle">Left motor</text>
+        <rect class="bx" x="930" y="590" width="110" height="56" rx="6"/>
+        <text class="t" x="985" y="623" text-anchor="middle">Right motor</text>
+
+        <!-- Serial devices -->
+        <path class="w se" d="M450,570 V620"/>
+        <path class="w se" d="M490,570 V620"/>
+        <path class="w se" d="M590,570 V620"/>
+        <path class="w se" d="M630,570 V620"/>
+        <rect class="bx" x="395" y="620" width="150" height="64" rx="6"/>
+        <text class="t" x="470" y="647" text-anchor="middle">HC-12 radio</text>
+        <text class="s" x="470" y="667" text-anchor="middle">TX→D0 · RX←D1</text>
+        <rect class="bx" x="560" y="620" width="150" height="64" rx="6"/>
+        <text class="t" x="635" y="647" text-anchor="middle">GPS</text>
+        <text class="s" x="635" y="667" text-anchor="middle">TX→D8 · RX←D9</text>
+      </svg>
