@@ -48,7 +48,9 @@ A cross flow filtration configuration was selected instead of a direct flow desi
 
 The boat is controlled by an **Arduino Uno R3**, runs on a solar-charged 2S Li-ion battery, and navigates by GPS and compass.
 
-![Wiring diagram](Circuit/wiring_diagram.png)
+![Wiring diagram](Circuit/wiring_diagram_cirkit.png)
+
+*Built in [Cirkit Designer](https://app.cirkitdesigner.com/project/33e4216c-8758-4179-a637-9b298f53e24b). A labelled pin-map version is in [`Circuit/wiring_diagram.png`](Circuit/wiring_diagram.png).*
 
 #### Components
 
